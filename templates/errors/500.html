@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}500 — Something Went Wrong · Inkdown{% endblock %}
+{% block body_class %}error-page{% endblock %}
+
+{% block body %}
+
+{# Same header as viewer #}
+<header class="site-header">
+  <a href="{{ url_for('pages.landing') }}" class="logo">Inkdown</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="{{ url_for('viewer.viewer') }}" class="site-nav__link">Viewer</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="site-nav__link">Examples</a>
+    <a href="{{ url_for('auth.login') }}" class="site-nav__link">About</a>
+  </nav>
+  <div class="header-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i data-lucide="moon" aria-hidden="true"></i>
+    </button>
+    <a href="{{ url_for('viewer.viewer') }}" class="header-upload-btn">Upload File →</a>
+  </div>
+</header>
+
+<div class="error-body">
+  <div class="error-inner">
+    <div class="error-code-wrap">
+      <p class="error-code">500</p>
+    </div>
+    <div class="error-divider"></div>
+    <div class="error-text-section">
+      <h1 class="error-heading">Something Went Wrong</h1>
+      <p class="error-subtitle">
+        An unexpected error occurred on our end. Please try again in a moment, or upload a different file.
+      </p>
+      <div class="error-code-badge">Error ID: ink_5xx_{{ error_id | default('unknown') }}</div>
+      <div class="error-actions">
+        <a href="{{ url_for('viewer.viewer') }}" class="btn btn--primary" style="padding:12px 24px;">
+          Try Again
+        </a>
+        <a href="{{ url_for('pages.landing') }}" class="btn btn--ghost" style="padding:12px 24px;border:1px solid var(--border);">
+          Go to Home
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

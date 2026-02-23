@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}About Inkdown — The story behind the tool{% endblock %}
+{% block meta_description %}A beautifully minimal Markdown viewer built for readers who love clean typography. No bloat. No noise. Just your words, rendered perfectly.{% endblock %}
+{% block body_class %}about-page{% endblock %}
+
+{% block body %}
+
+{# ── Nav ──────────────────────────────────────────────────────────────── #}
+<header class="site-header">
+  <a href="{{ url_for('pages.landing') }}" class="logo">Inkdown</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="{{ url_for('viewer.viewer') }}" class="site-nav__link">Viewer</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="site-nav__link">Examples</a>
+    <a href="{{ url_for('pages.about') }}" class="site-nav__link site-nav__link--active">About</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i data-lucide="moon" aria-hidden="true"></i>
+    </button>
+    {% if current_user %}
+      <span class="header-user-chip">
+        <i data-lucide="user" aria-hidden="true"></i>
+        {{ current_user.email }}
+      </span>
+      <form action="{{ url_for('auth.logout') }}" method="post" style="display:contents">
+        <button type="submit" class="header-upload-btn">Sign out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('viewer.viewer') }}" class="header-upload-btn">Upload File →</a>
+    {% endif %}
+  </div>
+</header>
+
+{# ── Hero ─────────────────────────────────────────────────────────────── #}
+<section class="about-hero">
+  <span class="about-badge">The story behind the tool</span>
+  <h1 class="about-hero-title">About Inkdown</h1>
+  <p class="about-hero-sub">
+    A beautifully minimal Markdown viewer built for readers who love clean typography.<br />
+    No bloat. No noise. Just your words, rendered perfectly.
+  </p>
+  <div class="about-hero-divider"></div>
+</section>
+
+{# ── Mission ──────────────────────────────────────────────────────────── #}
+<section class="about-mission">
+  <div class="about-mission__label-col">
+    <span class="about-section-label">Our Mission</span>
+    <div class="about-section-rule"></div>
+  </div>
+  <div class="about-mission__body-col">
+    <h2 class="about-mission__title">Make Markdown a<br />pleasure to read.</h2>
+    <p class="about-mission__body">
+      Markdown was created to be human-readable — but raw .md files opened in a browser
+      are anything but. Inkdown exists to bridge that gap: paste a URL or upload a file,
+      and get a beautifully rendered document instantly. No accounts. No tracking. No friction.
+    </p>
+  </div>
+</section>
+
+{# ── Values ───────────────────────────────────────────────────────────── #}
+<section class="about-values">
+  <header class="about-values__hdr">
+    <span class="about-section-label">What We Believe</span>
+  </header>
+  <div class="about-values__grid">
+    <div class="about-value-card about-value-card--bordered-right">
+      <span class="about-value-card__num">01</span>
+      <h3 class="about-value-card__title">Typography first.</h3>
+      <p class="about-value-card__body">Every spacing, weight, and rhythm decision is made to maximize reading comfort.</p>
+    </div>
+    <div class="about-value-card about-value-card--bordered-right">
+      <span class="about-value-card__num">02</span>
+      <h3 class="about-value-card__title">Zero friction.</h3>
+      <p class="about-value-card__body">Drop a file or paste a URL. No sign-up, no install, no account needed — ever.</p>
+    </div>
+    <div class="about-value-card">
+      <span class="about-value-card__num">03</span>
+      <h3 class="about-value-card__title">Open at heart.</h3>
+      <p class="about-value-card__body">Built with open-source tools, transparent code, and a commitment to privacy and simplicity.</p>
+    </div>
+  </div>
+</section>
+
+{# ── Tech stack ───────────────────────────────────────────────────────── #}
+<section class="about-tech">
+  <span class="about-section-label">Built With</span>
+  <h2 class="about-tech__title">Crafted with care,<br />open-source at its core.</h2>
+  <div class="about-tech__grid">
+    <div class="about-tech-card about-tech-card--bordered-right">
+      <h3 class="about-tech-card__name">Python &amp; Flask</h3>
+      <p class="about-tech-card__desc">Lightweight backend with Application Factory and Blueprints architecture.</p>
+    </div>
+    <div class="about-tech-card about-tech-card--bordered-right">
+      <h3 class="about-tech-card__name">Mistune</h3>
+      <p class="about-tech-card__desc">Fast, standards-compliant Markdown parser with safe HTML rendering.</p>
+    </div>
+    <div class="about-tech-card about-tech-card--bordered-right">
+      <h3 class="about-tech-card__name">SQLite / MongoDB</h3>
+      <p class="about-tech-card__desc">Flexible persistence layer — local SQLite for simplicity or MongoDB for scale.</p>
+    </div>
+    <div class="about-tech-card">
+      <h3 class="about-tech-card__name">Vanilla CSS &amp; JS</h3>
+      <p class="about-tech-card__desc">No heavy frameworks. Hand-crafted styles for a typography-first reading experience.</p>
+    </div>
+  </div>
+</section>
+
+{# ── GitHub ───────────────────────────────────────────────────────────── #}
+<section class="about-github">
+  <div class="about-github__left">
+    <div class="about-github__label">
+      <i data-lucide="github" aria-hidden="true"></i>
+      <span>Open Source</span>
+    </div>
+    <h2 class="about-github__title">Open source,<br />forever.</h2>
+    <p class="about-github__desc">
+      Inkdown is free and open source. Every line of code is public.
+      Read it, fork it, contribute to it — or simply audit it to confirm we mean what we say about privacy.
+    </p>
+    <div class="about-github__btns">
+      <a href="{{ github_repo_url }}" class="btn btn--primary about-github__btn-primary" target="_blank" rel="noopener">
+        <i data-lucide="github" aria-hidden="true"></i> View on GitHub
+      </a>
+      <a href="{{ github_repo_url }}/stargazers" class="btn btn--outline about-github__btn-secondary" target="_blank" rel="noopener">
+        <i data-lucide="star" aria-hidden="true"></i> Star the repo
+      </a>
+    </div>
+  </div>
+  <div class="about-github__card">
+    <div class="about-github__card-hdr">
+      <i data-lucide="github" aria-hidden="true"></i>
+      <div>
+        <div class="about-github__card-repo">Venkateshvenki404224 / inkdown</div>
+        <div class="about-github__card-desc">A beautifully minimal Markdown viewer</div>
+      </div>
+    </div>
+    <div class="about-github__card-stats">
+      <div class="about-github__card-stat">
+        <span class="about-github__card-stat-val" id="gh-stars">★ —</span>
+        <span class="about-github__card-stat-lbl">Stars</span>
+      </div>
+      <div class="about-github__card-stat">
+        <span class="about-github__card-stat-val" id="gh-forks">—</span>
+        <span class="about-github__card-stat-lbl">Forks</span>
+      </div>
+      <div class="about-github__card-stat">
+        <span class="about-github__card-stat-val">MIT</span>
+        <span class="about-github__card-stat-lbl">License</span>
+      </div>
+    </div>
+    <div class="about-github__card-foot">
+      <span class="about-github__card-lang-dot"></span>
+      <span class="about-github__card-lang-txt">Python · MIT License · Public</span>
+    </div>
+  </div>
+</section>
+
+{# ── CTA ──────────────────────────────────────────────────────────────── #}
+<section class="about-cta">
+  <div class="about-cta__text">
+    <h2 class="about-cta__title">Start reading, beautifully.</h2>
+    <p class="about-cta__sub">Upload any .md file and see your writing come alive.</p>
+  </div>
+  <a href="{{ url_for('viewer.viewer') }}" class="about-cta__btn">Upload a File →</a>
+</section>
+
+{# ── Footer ───────────────────────────────────────────────────────────── #}
+<footer class="about-footer">
+  <a href="{{ url_for('pages.landing') }}" class="about-footer__logo">Inkdown</a>
+  <nav class="about-footer__links" aria-label="Footer">
+    <a href="{{ url_for('viewer.viewer') }}" class="about-footer__link">Viewer</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="about-footer__link">Examples</a>
+    <a href="{{ url_for('pages.about') }}" class="about-footer__link about-footer__link--active">About</a>
+    <a href="{{ url_for('pages.terms') }}" class="about-footer__link">Terms &amp; Privacy</a>
+  </nav>
+  <span class="about-footer__copy">© 2026 Inkdown</span>
+</footer>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var repoUrl = {{ github_repo_url | tojson }};
+    /* Convert https://github.com/owner/repo  →  owner/repo */
+    var match = repoUrl.match(/github\.com\/(.+\/[^/?#]+)/);
+    if (!match) return;
+    var apiUrl = 'https://api.github.com/repos/' + match[1];
+
+    fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (data) {
+        var starsEl = document.getElementById('gh-stars');
+        var forksEl = document.getElementById('gh-forks');
+        if (starsEl) starsEl.textContent = '★ ' + data.stargazers_count.toLocaleString();
+        if (forksEl) forksEl.textContent = data.forks_count.toLocaleString();
+      })
+      .catch(function () { /* silently leave the "—" placeholders on error */ });
+  })();
+</script>
+{% endblock %}

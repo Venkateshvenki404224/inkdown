@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}{% if document %}{{ document.filename }} · Inkdown{% else %}Inkdown — Upload a Markdown file{% endif %}{% endblock %}
+{% block body_class %}viewer-page{% endblock %}
+
+{% block body %}
+
+{# ── Shared header (Viewer + Examples + About nav) ──────────────────────── #}
+<header class="site-header">
+  <a href="{{ url_for('pages.landing') }}" class="logo">Inkdown</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="{{ url_for('viewer.viewer') }}"
+       class="site-nav__link {% if not document %}site-nav__link--active{% endif %}">Viewer</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}"
+       class="site-nav__link">Examples</a>
+    <a href="{{ url_for('pages.about') }}" class="site-nav__link">About</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i data-lucide="moon" aria-hidden="true"></i>
+    </button>
+
+    {% if document %}
+      {# Loaded state: show filename chip + new upload button #}
+      <span class="header-file-chip">
+        <i data-lucide="file-text" aria-hidden="true"></i>
+        {{ document.filename }}
+      </span>
+    {% endif %}
+
+    {% if current_user %}
+      <span class="header-user-chip">
+        <i data-lucide="user" aria-hidden="true"></i>
+        {{ current_user.email }}
+      </span>
+      <form action="{{ url_for('auth.logout') }}" method="post" style="display:contents">
+        <button type="submit" class="header-upload-btn">Sign out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}" class="header-upload-btn">Sign in →</a>
+    {% endif %}
+  </div>
+</header>
+
+
+{# ════════════════════════════════════════════════════ LOADED STATE ═══════ #}
+{% if document %}
+
+{# Mobile drawer toggle #}
+<button class="drawer-toggle" id="drawer-toggle"
+        aria-label="Open table of contents" aria-expanded="false">
+  <i data-lucide="list" aria-hidden="true"></i>
+</button>
+
+{# Mobile ToC drawer #}
+<aside class="mobile-drawer" id="mobile-drawer" aria-label="Table of contents" hidden>
+  <div class="mobile-drawer__header">
+    <span>Contents</span>
+    <button class="mobile-drawer__close" id="drawer-close" aria-label="Close">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+  </div>
+  <nav class="mobile-drawer__toc">
+    {% for item in document.toc %}
+      <a href="#{{ item.anchor }}" class="toc-link toc-link--level-{{ item.level }}">
+        {{ item.text }}
+      </a>
+    {% else %}
+      <p style="font-size:13px;color:var(--muted-fg);font-style:italic">No headings found.</p>
+    {% endfor %}
+  </nav>
+</aside>
+
+<div class="viewer-body">
+
+  {# ── Sidebar ─────────────────────────────────────────────────────────── #}
+  <aside class="viewer-sidebar">
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Document</p>
+      <div class="sidebar-file-box sidebar-file-box--active">
+        <span class="sidebar-file-name">{{ document.filename }}</span>
+        <span class="sidebar-file-meta">
+          {{ document.word_count }} words · {{ document.read_time_minutes }} min read
+        </span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Table of Contents</p>
+      <nav class="toc-nav" aria-label="Document headings">
+        {% for item in document.toc %}
+          <a href="#{{ item.anchor }}"
+             class="toc-link toc-link--level-{{ item.level }}">{{ item.text }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+  </aside>
+
+  {# ── Main content ────────────────────────────────────────────────────── #}
+  <main class="viewer-main" id="top">
+
+    {# Toolbar #}
+    <div class="viewer-toolbar" role="toolbar" aria-label="Document actions">
+      <div class="toolbar-stats">
+        <span class="toolbar-stat">{{ document.word_count }} words</span>
+        <span class="toolbar-stat">{{ document.read_time_minutes }} min read</span>
+      </div>
+
+      <div class="toolbar-actions">
+        {# Copy dropdown #}
+        <div class="copy-dropdown" id="copy-dropdown">
+          <button class="btn btn--tool" id="copy-btn"
+                  aria-haspopup="true" aria-expanded="false" type="button">
+            <i data-lucide="copy" aria-hidden="true"></i> Copy
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="copy-dropdown__menu" id="copy-menu" hidden role="menu">
+            <button class="copy-dropdown__item" data-copy="html" role="menuitem" type="button">
+              <span class="copy-dropdown__item-icon">
+                <i data-lucide="code" aria-hidden="true"></i>
+              </span>
+              <span class="copy-dropdown__item-text">
+                <span class="copy-dropdown__item-label">Copy as HTML</span>
+                <span class="copy-dropdown__item-sub">Rendered markup</span>
+              </span>
+            </button>
+            <div class="copy-dropdown__sep"></div>
+            <button class="copy-dropdown__item" data-copy="text" role="menuitem" type="button">
+              <span class="copy-dropdown__item-icon">
+                <i data-lucide="type" aria-hidden="true"></i>
+              </span>
+              <span class="copy-dropdown__item-text">
+                <span class="copy-dropdown__item-label">Copy as Text</span>
+                <span class="copy-dropdown__item-sub">Plain readable text</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {# Export PDF #}
+        <button class="btn btn--tool" id="print-btn" type="button">
+          <i data-lucide="printer" aria-hidden="true"></i> Export PDF
+        </button>
+      </div>
+    </div>
+
+    {# Rendered article #}
+    <article class="viewer-article inkdown-prose" id="inkdown-content">
+      {{ document.content_html }}
+    </article>
+
+  </main>
+</div>
+
+{# Raw HTML for clipboard copy #}
+<textarea id="raw-html" style="display:none" aria-hidden="true">{{ document.content_html }}</textarea>
+
+
+{# ════════════════════════════════════════════════════ EMPTY STATE ════════ #}
+{% else %}
+
+<div class="viewer-body">
+
+  {# Sidebar — document placeholder #}
+  <aside class="viewer-sidebar">
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Document</p>
+      <div class="sidebar-file-box">
+        <span class="sidebar-file-empty">No file loaded</span>
+        <span class="sidebar-file-meta">Upload a .md file to begin</span>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Table of Contents</p>
+      <nav class="toc-nav" aria-label="Document headings">
+        {# placeholder items, styled grey #}
+        <span class="toc-link toc-link--level-1" style="cursor:default">Introduction</span>
+        <span class="toc-link toc-link--level-2" style="cursor:default">Getting Started</span>
+        <span class="toc-link toc-link--level-2" style="cursor:default">Configuration</span>
+      </nav>
+    </div>
+
+  </aside>
+
+  {# Main upload area #}
+  <main class="viewer-main">
+    <div class="viewer-empty">
+      <div class="empty-state">
+
+        <form action="{{ url_for('viewer.upload') }}" method="post"
+              enctype="multipart/form-data" id="upload-form" novalidate>
+
+          <div class="upload-zone" id="upload-zone" tabindex="0"
+               role="region" aria-label="Drop zone for Markdown files">
+
+            <input type="file" name="file" id="file-input" accept=".md,.markdown"
+                   class="upload-zone__input" aria-label="Choose a Markdown file" />
+
+            <div id="upload-idle">
+              <div class="upload-zone__icon-wrap">
+                <i data-lucide="upload-cloud" aria-hidden="true"></i>
+              </div>
+              <p class="upload-zone__heading">Drop your Markdown file here</p>
+              <p class="upload-zone__sub">Drag &amp; drop a .md file or click below to browse from your computer</p>
+              <label for="file-input" class="btn btn--primary" style="cursor:pointer;margin-top:8px;">
+                Choose File
+              </label>
+            </div>
+
+            <div id="upload-active" hidden>
+              <div class="upload-zone__icon-wrap">
+                <i data-lucide="file-check" aria-hidden="true"></i>
+              </div>
+              <p class="upload-zone__filename" id="upload-filename">—</p>
+              <button type="submit" class="btn btn--primary" id="submit-btn" style="margin-top:8px;">
+                Render document →
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+        <div class="or-row">
+          <span class="or-row__line"></span>
+          <span class="or-row__text">or try an example</span>
+          <span class="or-row__line"></span>
+        </div>
+
+        <div class="examples-row">
+          <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="example-card">
+            <span class="example-card__name">README.md</span>
+            <span class="example-card__desc">Project docs, tables &amp; code</span>
+          </a>
+          <a href="{{ url_for('viewer.view_example', slug='guide') }}" class="example-card">
+            <span class="example-card__name">GUIDE.md</span>
+            <span class="example-card__desc">Getting started guide</span>
+          </a>
+          <a href="{{ url_for('viewer.view_example', slug='blog') }}" class="example-card">
+            <span class="example-card__name">BLOG.md</span>
+            <span class="example-card__desc">Article &amp; editorial</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+{% if document %}
+<script src="{{ url_for('static', filename='js/viewer.js') }}" defer></script>
+{% else %}
+<script src="{{ url_for('static', filename='js/upload.js') }}" defer></script>
+{% endif %}
+{% endblock %}

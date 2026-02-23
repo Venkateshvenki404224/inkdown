@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}{% if section == 'privacy' %}Privacy Policy{% else %}Terms of Service{% endif %} · Inkdown{% endblock %}
+{% block meta_description %}{% if section == 'privacy' %}How Inkdown collects, uses, and protects your information.{% else %}The terms governing your use of Inkdown, the elegant Markdown viewer.{% endif %}{% endblock %}
+{% block body_class %}legal-page{% endblock %}
+
+{% block body %}
+
+{# ── Nav ──────────────────────────────────────────────────────────────── #}
+<header class="site-header">
+  <a href="{{ url_for('pages.landing') }}" class="logo">Inkdown</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="{{ url_for('viewer.viewer') }}" class="site-nav__link">Viewer</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="site-nav__link">Examples</a>
+    <a href="{{ url_for('pages.about') }}" class="site-nav__link">About</a>
+  </nav>
+
+  <div class="header-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <i data-lucide="moon" aria-hidden="true"></i>
+    </button>
+    {% if current_user %}
+      <span class="header-user-chip">
+        <i data-lucide="user" aria-hidden="true"></i>
+        {{ current_user.email }}
+      </span>
+      <form action="{{ url_for('auth.logout') }}" method="post" style="display:contents">
+        <button type="submit" class="header-upload-btn">Sign out</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('viewer.viewer') }}" class="header-upload-btn">Upload File →</a>
+    {% endif %}
+  </div>
+</header>
+
+{# ── Hero ─────────────────────────────────────────────────────────────── #}
+<div class="legal-hero">
+  <span class="about-badge">Legal</span>
+  <h1 class="legal-title">Terms &amp; Privacy</h1>
+  <p class="legal-updated">Last updated: February 23, 2026</p>
+  <div class="legal-tabs-bar">
+    <a href="{{ url_for('pages.terms') }}"
+       class="legal-tab{% if section == 'terms' %} legal-tab--active{% endif %}"
+       aria-current="{{ 'page' if section == 'terms' else 'false' }}">
+      Terms of Service
+    </a>
+    <a href="{{ url_for('pages.privacy') }}"
+       class="legal-tab{% if section == 'privacy' %} legal-tab--active{% endif %}"
+       aria-current="{{ 'page' if section == 'privacy' else 'false' }}">
+      Privacy Policy
+    </a>
+  </div>
+</div>
+
+{# ── Body: sidebar + content ─────────────────────────────────────────── #}
+<div class="legal-body">
+
+  {# Sidebar #}
+  <aside class="legal-sidebar">
+    <span class="legal-sidebar__label">On this page</span>
+    <nav class="legal-sidebar__nav" aria-label="Page contents">
+
+      <a href="{{ url_for('pages.terms') }}"
+         class="legal-sidebar__item legal-sidebar__item--heading{% if section == 'terms' %} legal-sidebar__item--current{% endif %}">
+        Terms of Service
+      </a>
+      <a href="{{ url_for('pages.terms') }}#acceptance"
+         class="legal-sidebar__item legal-sidebar__item--sub">Acceptance</a>
+      <a href="{{ url_for('pages.terms') }}#use-of-service"
+         class="legal-sidebar__item legal-sidebar__item--sub">Use of Service</a>
+      <a href="{{ url_for('pages.terms') }}#intellectual-property"
+         class="legal-sidebar__item legal-sidebar__item--sub">Intellectual Property</a>
+      <a href="{{ url_for('pages.terms') }}#disclaimer"
+         class="legal-sidebar__item legal-sidebar__item--sub">Disclaimer</a>
+
+      <a href="{{ url_for('pages.privacy') }}"
+         class="legal-sidebar__item legal-sidebar__item--heading{% if section == 'privacy' %} legal-sidebar__item--current{% endif %}">
+        Privacy Policy
+      </a>
+      <a href="{{ url_for('pages.privacy') }}#data-collection"
+         class="legal-sidebar__item legal-sidebar__item--sub">Data Collection</a>
+      <a href="{{ url_for('pages.privacy') }}#cookies"
+         class="legal-sidebar__item legal-sidebar__item--sub">Cookies</a>
+      <a href="{{ url_for('pages.privacy') }}#contact"
+         class="legal-sidebar__item legal-sidebar__item--sub">Contact</a>
+    </nav>
+  </aside>
+
+  {# Content #}
+  <main class="legal-content">
+
+    {# ── Terms of Service ─────────────────────────────────────────────── #}
+    {% if section == 'terms' %}
+    <article class="legal-article">
+      <header class="legal-article__hdr">
+        <h2 class="legal-article__title">Terms of Service</h2>
+        <p class="legal-article__intro">
+          By accessing or using Inkdown, you agree to be bound by these terms.
+          If you do not agree to any part of these terms, you may not access the service.
+        </p>
+      </header>
+
+      <section class="legal-item" id="acceptance">
+        <h3 class="legal-item__title">1. Acceptance of Terms</h3>
+        <p class="legal-item__body">By using Inkdown, you accept these Terms of Service in full.
+          If you disagree with these terms or any part of these terms, you must not use this service.
+          We may revise these terms at any time without notice.</p>
+      </section>
+
+      <section class="legal-item" id="use-of-service">
+        <h3 class="legal-item__title">2. Use of Service</h3>
+        <p class="legal-item__body">Inkdown is provided for personal and professional use to render Markdown documents.
+          You may not use this service for any unlawful purpose, to upload malicious content,
+          to attempt unauthorized access to our systems, or to engage in any activity that disrupts
+          or damages the service. We reserve the right to terminate access for violations.</p>
+      </section>
+
+      <section class="legal-item" id="intellectual-property">
+        <h3 class="legal-item__title">3. Intellectual Property</h3>
+        <p class="legal-item__body">The content you upload remains entirely your own.
+          Inkdown does not claim ownership of your documents.
+          The Inkdown software, interface, and brand are protected by copyright.
+          You retain full rights to your Markdown files — we simply render them.</p>
+      </section>
+
+      <section class="legal-item" id="disclaimer">
+        <h3 class="legal-item__title">4. Disclaimer of Warranties</h3>
+        <p class="legal-item__body">Inkdown is provided on an "as is" and "as available" basis
+          without warranties of any kind. We do not warrant that the service will be uninterrupted,
+          error-free, or free of viruses. We disclaim all warranties, express or implied, to the
+          maximum extent permitted by law.</p>
+      </section>
+    </article>
+
+    {# ── Privacy Policy ───────────────────────────────────────────────── #}
+    {% else %}
+    <article class="legal-article">
+      <header class="legal-article__hdr">
+        <h2 class="legal-article__title">Privacy Policy</h2>
+        <p class="legal-article__intro">
+          Your privacy is fundamental to how Inkdown is built. This policy explains what we collect,
+          why, and how it's used. The short version: we collect as little as possible.
+        </p>
+      </header>
+
+      <section class="legal-item" id="data-collection">
+        <h3 class="legal-item__title">1. Data We Collect</h3>
+        <p class="legal-item__body">Inkdown is designed to be privacy-first. We do not require accounts,
+          and we do not store your uploaded Markdown files beyond your session.
+          We may collect anonymized usage data (e.g. page views, error logs) solely to improve
+          service reliability. No personal identifiers are tied to this data.</p>
+      </section>
+
+      <section class="legal-item" id="cookies">
+        <h3 class="legal-item__title">2. Cookies</h3>
+        <p class="legal-item__body">We use minimal, functional cookies (e.g. for theme preference).
+          We do not use advertising cookies, tracking pixels, or third-party analytics cookies.
+          You can disable cookies in your browser; the service will still function correctly.</p>
+      </section>
+
+      <section class="legal-item" id="third-party">
+        <h3 class="legal-item__title">3. Third-Party Services</h3>
+        <p class="legal-item__body">Inkdown does not share, sell, or rent your data to third parties.
+          Any infrastructure providers (hosting, CDN) are bound by data processing agreements
+          that limit data use to service delivery only.</p>
+      </section>
+
+      <section class="legal-item" id="contact">
+        <h3 class="legal-item__title">4. Contact</h3>
+        <p class="legal-item__body">If you have questions about these terms or your privacy,
+          please reach out at <a href="mailto:hello@inkdown.app">hello@inkdown.app</a>.
+          We aim to respond within 48 hours.
+          This policy was last updated February 23, 2026.</p>
+      </section>
+    </article>
+    {% endif %}
+
+  </main>
+</div>
+
+{# ── Footer ───────────────────────────────────────────────────────────── #}
+<footer class="about-footer">
+  <a href="{{ url_for('pages.landing') }}" class="about-footer__logo">Inkdown</a>
+  <nav class="about-footer__links" aria-label="Footer">
+    <a href="{{ url_for('viewer.viewer') }}" class="about-footer__link">Viewer</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="about-footer__link">Examples</a>
+    <a href="{{ url_for('pages.about') }}" class="about-footer__link">About</a>
+    <a href="{{ url_for('pages.terms') }}" class="about-footer__link about-footer__link--active">Terms &amp; Privacy</a>
+  </nav>
+  <span class="about-footer__copy">© 2026 Inkdown</span>
+</footer>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  /* Scroll to anchor on load if the URL has one */
+  (function () {
+    if (location.hash) {
+      var el = document.querySelector(location.hash);
+      if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  })();
+</script>
+{% endblock %}

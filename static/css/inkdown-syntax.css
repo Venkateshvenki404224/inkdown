@@ -1,0 +1,123 @@
+/* ============================================================
+   inkdown-syntax.css
+   Layer 3: Pygments syntax highlighting for .inkdown-syntax
+   Values matched to markdown.pen codeBlock design
+   ============================================================ */
+
+/* ── Code block wrapper ───────────────────────────────────── */
+pre.inkdown-syntax {
+  background: var(--code-bg);
+  border-radius: 0;
+  margin: 1.5em 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  position: relative;
+  width: 100%;
+}
+
+pre.inkdown-syntax code.inkdown-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  white-space: pre;
+  word-wrap: normal;
+  display: block;
+}
+
+/* Language label — top-right, subtle */
+pre.inkdown-syntax[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+/* ── Pygments token colours ───────────────────────────────── */
+
+/* Error */
+.inkdown-prose .hll { background-color: #2a2a2a }
+.inkdown-prose .err { color: #ff6b6b }
+
+/* Keywords */
+.inkdown-prose .k  { color: #c792ea; font-weight: 500 }
+.inkdown-prose .kc { color: #c792ea }
+.inkdown-prose .kd { color: #c792ea }
+.inkdown-prose .kn { color: #c792ea }
+.inkdown-prose .kp { color: #c792ea }
+.inkdown-prose .kr { color: #c792ea }
+.inkdown-prose .kt { color: #82aaff }
+
+/* Names */
+.inkdown-prose .n  { color: #e0e0e0 }
+.inkdown-prose .na { color: #ffcb6b }
+.inkdown-prose .nb { color: #82aaff }
+.inkdown-prose .nc { color: #ffcb6b }
+.inkdown-prose .nd { color: #82aaff }
+.inkdown-prose .ne { color: #ff6b6b }
+.inkdown-prose .nf { color: #82aaff }
+.inkdown-prose .ni { color: #e0e0e0 }
+.inkdown-prose .nl { color: #e0e0e0 }
+.inkdown-prose .nm { color: #f78c6c }
+.inkdown-prose .nn { color: #ffcb6b }
+.inkdown-prose .no { color: #f78c6c }
+.inkdown-prose .nt { color: #ff5370 }
+.inkdown-prose .nv { color: #eeffff }
+.inkdown-prose .nx { color: #82aaff }
+
+/* Literals */
+.inkdown-prose .l  { color: #f78c6c }
+.inkdown-prose .ld { color: #c3e88d }
+.inkdown-prose .m, .inkdown-prose .mb,
+.inkdown-prose .mf, .inkdown-prose .mh,
+.inkdown-prose .mi, .inkdown-prose .mo { color: #f78c6c }
+
+/* Strings */
+.inkdown-prose .s  { color: #c3e88d }
+.inkdown-prose .sa { color: #c3e88d }
+.inkdown-prose .sb { color: #c3e88d }
+.inkdown-prose .sc { color: #c3e88d }
+.inkdown-prose .sd { color: #c3e88d; font-style: italic }
+.inkdown-prose .se { color: #eeffff }
+.inkdown-prose .sh { color: #c3e88d }
+.inkdown-prose .si { color: #eeffff }
+.inkdown-prose .ss { color: #f78c6c }
+.inkdown-prose .sx { color: #c3e88d }
+.inkdown-prose .sr { color: #89ddff }
+.inkdown-prose .s1, .inkdown-prose .s2 { color: #c3e88d }
+
+/* Comments */
+.inkdown-prose .c  { color: #888888; font-style: italic }
+.inkdown-prose .c1 { color: #888888; font-style: italic }
+.inkdown-prose .cm { color: #888888; font-style: italic }
+.inkdown-prose .cp { color: #888888 }
+.inkdown-prose .cs { color: #888888; font-weight: 500 }
+
+/* Operators & Punctuation */
+.inkdown-prose .o  { color: #89ddff }
+.inkdown-prose .ow { color: #89ddff }
+.inkdown-prose .p  { color: #89ddff }
+
+/* Generic */
+.inkdown-prose .ge { font-style: italic }
+.inkdown-prose .gs { font-weight: bold }
+.inkdown-prose .gh { color: #c792ea; font-weight: bold }
+.inkdown-prose .gu { color: #82aaff; font-weight: bold }
+.inkdown-prose .gd { color: #ff6b6b; background: rgba(255,107,107,.12) }
+.inkdown-prose .gi { color: #c3e88d; background: rgba(195,232,141,.12) }
+
+/* ── Scrollbar for code blocks ────────────────────────────── */
+pre.inkdown-syntax::-webkit-scrollbar { height: 4px; }
+pre.inkdown-syntax::-webkit-scrollbar-track { background: transparent; }
+pre.inkdown-syntax::-webkit-scrollbar-thumb { background: #333; }
+pre.inkdown-syntax::-webkit-scrollbar-thumb:hover { background: #555; }

@@ -1,0 +1,45 @@
+{# macros.html — reusable Jinja2 macros for Inkdown templates #}
+
+{% macro file_chip(filename) %}
+<span class="file-chip">
+  <i data-lucide="file-text" aria-hidden="true"></i>
+  <span>{{ filename }}</span>
+</span>
+{% endmacro %}
+
+{% macro toc_item(item) %}
+<a href="#{{ item.anchor }}"
+   class="toc-link toc-link--level-{{ item.level }}"
+   title="{{ item.text }}">
+  {{ item.text }}
+</a>
+{% endmacro %}
+
+{% macro example_card(slug, title, sub) %}
+<a href="{{ url_for('viewer.view_example', slug=slug) }}" class="example-card">
+  <i data-lucide="book-open" class="example-card__icon" aria-hidden="true"></i>
+  <div class="example-card__body">
+    <span class="example-card__title">{{ title }}</span>
+    <span class="example-card__sub">{{ sub }}</span>
+  </div>
+  <i data-lucide="arrow-right" class="example-card__arrow" aria-hidden="true"></i>
+</a>
+{% endmacro %}
+
+{% macro toolbar_btn(icon, label, id="", extra_class="") %}
+<button class="toolbar-btn {{ extra_class }}"
+        {% if id %}id="{{ id }}"{% endif %}
+        title="{{ label }}"
+        aria-label="{{ label }}"
+        type="button">
+  <i data-lucide="{{ icon }}" aria-hidden="true"></i>
+  <span class="toolbar-btn__label">{{ label }}</span>
+</button>
+{% endmacro %}
+
+{% macro stat_badge(label, value) %}
+<span class="stat-badge">
+  <span class="stat-badge__label">{{ label }}</span>
+  <span class="stat-badge__value">{{ value }}</span>
+</span>
+{% endmacro %}

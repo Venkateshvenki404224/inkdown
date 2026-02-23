@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Inkdown{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="auth-split">
+
+  {# ── Left dark panel ───────────────────────────────────────────────── #}
+  <div class="auth-left">
+    <a href="{{ url_for('pages.landing') }}" class="auth-left-logo">Inkdown</a>
+
+    <div class="auth-quote-wrap">
+      <blockquote class="auth-quote">
+        Typography is the craft of endowing human language with a durable visual form.
+      </blockquote>
+      <p class="auth-quote-author">Robert Bringhurst</p>
+    </div>
+
+    <div class="auth-left-foot">
+      <span class="auth-left-foot-text">Inkdown © 2025</span>
+      <div class="auth-left-foot-links">
+        <a href="#" class="auth-left-foot-link">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+
+  {# ── Right form panel ─────────────────────────────────────────────── #}
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <h1 class="auth-heading">Welcome back.</h1>
+      <p class="auth-subtext">Sign in to access your saved documents.</p>
+      <div class="auth-divider"></div>
+
+      <form action="{{ url_for('auth.login') }}" method="post"
+            class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">
+            Email address
+          </label>
+          <input id="email" name="email" type="email" class="form-input"
+                 placeholder="hello@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            Password
+            <a href="#" class="form-label-link">Forgot password?</a>
+          </label>
+          <input id="password" name="password" type="password" class="form-input"
+                 placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="auth-submit">
+          Sign in →
+        </button>
+      </form>
+
+      <div class="auth-social-div">
+        <span class="auth-social-div__line"></span>
+        <span class="auth-social-div__text">or continue with</span>
+        <span class="auth-social-div__line"></span>
+      </div>
+
+      <div class="auth-social-btns">
+        <button type="button" class="auth-social-btn">
+          <i data-lucide="chrome" aria-hidden="true"></i> Google
+        </button>
+        <button type="button" class="auth-social-btn">
+          <i data-lucide="github" aria-hidden="true"></i> GitHub
+        </button>
+      </div>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="{{ url_for('auth.signup') }}">Sign up →</a>
+      </p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

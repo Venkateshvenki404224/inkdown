@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Inkdown{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}A professional Markdown viewer — upload, render, share.{% endblock %}" />
+
+  <!-- Fonts: Playfair Display (display), Inter (UI), Fira Code (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Inkdown 4-layer CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inkdown-base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inkdown-prose.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inkdown-syntax.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inkdown-components.css') }}" />
+
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="flash flash--{{ category }}" role="alert">
+            <span>{{ message }}</span>
+            <button class="flash__close" aria-label="Dismiss" onclick="this.parentElement.remove()">
+              <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+
+  <!-- Back to top button (shown after scrolling down) -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

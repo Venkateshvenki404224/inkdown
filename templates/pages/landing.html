@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% block title %}Inkdown — The elegant way to read Markdown{% endblock %}
+{% block meta_description %}Upload any .md file and get a beautifully rendered, reader-friendly view — instantly. No sign-up, no clutter.{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+
+{% block body %}
+
+{# ── Landing nav ─────────────────────────────────────────────────────── #}
+<header class="landing-nav">
+  <a href="{{ url_for('pages.landing') }}" class="logo">Inkdown</a>
+
+  <nav class="landing-nav__links" aria-label="Primary">
+    <a href="#features" class="landing-nav__link">Features</a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="landing-nav__link">Examples</a>
+    <a href="{{ url_for('pages.about') }}" class="landing-nav__link">About</a>
+  </nav>
+
+  <div class="landing-nav__right">
+    <a href="{{ url_for('auth.login') }}" class="btn btn--sm-outline">Sign in</a>
+    <a href="{{ url_for('auth.signup') }}" class="btn btn--sm-filled">Get Started →</a>
+  </div>
+</header>
+
+{# ── Hero ─────────────────────────────────────────────────────────────── #}
+<section class="landing-hero">
+  <span class="hero-badge">Now supporting GitHub Flavored Markdown</span>
+
+  <h1 class="hero-title">
+    The elegant way to<br />read Markdown.
+  </h1>
+
+  <p class="hero-sub">
+    Upload any .md file and get a beautifully rendered, reader-friendly view — instantly.<br />
+    No sign-up, no clutter. Just clean typography.
+  </p>
+
+  <div class="hero-btns">
+    <a href="{{ url_for('viewer.viewer') }}" class="btn btn--primary" style="padding:14px 32px;font-size:14px;">
+      Open a File →
+    </a>
+    <a href="{{ url_for('viewer.view_example', slug='readme') }}" class="btn btn--outline" style="padding:14px 32px;font-size:14px;">
+      View Examples
+    </a>
+  </div>
+</section>
+
+{# ── How it works ─────────────────────────────────────────────────────── #}
+<section class="landing-hiw">
+  <div class="hiw-header">
+    <h2 class="hiw-title">How it works.</h2>
+    <p class="hiw-sub">Three simple steps<br />to beautiful reading.</p>
+  </div>
+  <div class="hiw-steps">
+    <div class="hiw-step">
+      <span class="hiw-step__num">01</span>
+      <h3 class="hiw-step__title">Upload</h3>
+      <p class="hiw-step__desc">Drag &amp; drop any .md file or click to browse. Everything runs in your browser — nothing is sent to a server.</p>
+    </div>
+    <div class="hiw-step">
+      <span class="hiw-step__num">02</span>
+      <h3 class="hiw-step__title">Read</h3>
+      <p class="hiw-step__desc">Instantly rendered with beautiful typography, syntax highlighting, and an auto-generated table of contents.</p>
+    </div>
+    <div class="hiw-step hiw-step--last">
+      <span class="hiw-step__num">03</span>
+      <h3 class="hiw-step__title">Share</h3>
+      <p class="hiw-step__desc">Export to PDF, copy as Markdown for LLMs, or open in ChatGPT or Claude for AI-powered reading.</p>
+    </div>
+  </div>
+</section>
+
+{# ── Features ─────────────────────────────────────────────────────────── #}
+<section class="landing-features" id="features">
+  <div class="features-header">
+    <h2 class="features-title">
+      Everything you need<br />to read beautifully.
+    </h2>
+    <p class="features-sub">
+      Built for writers, developers, and<br />documentation enthusiasts.
+    </p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i data-lucide="file-text" aria-hidden="true"></i>
+      </div>
+      <h3 class="feature-title">Instant Rendering</h3>
+      <p class="feature-desc">Drop any .md file and see it rendered beautifully in milliseconds. No server, no processing.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i data-lucide="code" aria-hidden="true"></i>
+      </div>
+      <h3 class="feature-title">Syntax Highlighting</h3>
+      <p class="feature-desc">Code blocks are highlighted with precision across 50+ languages. Readable and professional.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i data-lucide="list" aria-hidden="true"></i>
+      </div>
+      <h3 class="feature-title">Auto Table of Contents</h3>
+      <p class="feature-desc">Navigate long documents effortlessly with an auto-generated ToC that tracks your position.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i data-lucide="share-2" aria-hidden="true"></i>
+      </div>
+      <h3 class="feature-title">Share &amp; Export</h3>
+      <p class="feature-desc">Export to PDF, copy as plain text, or open directly in ChatGPT or Claude for AI-assisted reading.</p>
+    </div>
+  </div>
+</section>
+
+{# ── Stats ─────────────────────────────────────────────────────────────── #}
+<section class="landing-stats">
+  <div class="stat-item">
+    <span class="stat-num">10,000+</span>
+    <span class="stat-label">Documents rendered</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">50+</span>
+    <span class="stat-label">Languages supported</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Free forever</span>
+  </div>
+  <div class="stat-item stat-item--last">
+    <span class="stat-num">&lt;1ms</span>
+    <span class="stat-label">Render time</span>
+  </div>
+</section>
+
+{# ── Open Source section ──────────────────────────────────────────────── #}
+<section class="landing-oss">
+  <div class="about-github__left">
+    <div class="about-github__label">
+      <i data-lucide="github" aria-hidden="true"></i>
+      <span>Open Source</span>
+    </div>
+    <h2 class="about-github__title">Built in the open.<br />Forked freely.</h2>
+    <p class="about-github__desc">
+      Inkdown is free and open source under the MIT License. Every line of code is public —
+      read it, fork it, or contribute. No hidden logic, no data harvesting.
+    </p>
+    <div class="about-github__btns">
+      <a href="{{ github_repo_url }}" class="btn btn--primary about-github__btn-primary" target="_blank" rel="noopener">
+        <i data-lucide="github" aria-hidden="true"></i> View on GitHub
+      </a>
+      <a href="{{ github_repo_url }}/stargazers" class="btn btn--outline about-github__btn-secondary" target="_blank" rel="noopener">
+        <i data-lucide="star" aria-hidden="true"></i> Star the repo
+      </a>
+    </div>
+  </div>
+
+  <div class="about-github__card">
+    <div class="about-github__card-hdr">
+      <i data-lucide="github" aria-hidden="true"></i>
+      <div>
+        <div class="about-github__card-repo">Venkateshvenki404224 / inkdown</div>
+        <div class="about-github__card-desc">A beautifully minimal Markdown viewer</div>
+      </div>
+    </div>
+    <div class="about-github__card-stats">
+      <div class="about-github__card-stat">
+        <span class="about-github__card-stat-val" id="lp-gh-stars">★ —</span>
+        <span class="about-github__card-stat-lbl">Stars</span>
+      </div>
+      <div class="about-github__card-stat">
+        <span class="about-github__card-stat-val" id="lp-gh-forks">—</span>
+        <span class="about-github__card-stat-lbl">Forks</span>
+      </div>
+      <div class="about-github__card-stat">
+        <span class="about-github__card-stat-val">MIT</span>
+        <span class="about-github__card-stat-lbl">License</span>
+      </div>
+    </div>
+    <div class="about-github__card-foot">
+      <span class="about-github__card-lang-dot"></span>
+      <span class="about-github__card-lang-txt">Python · MIT License · Public</span>
+    </div>
+  </div>
+</section>
+
+{# ── CTA banner ───────────────────────────────────────────────────────── #}
+<section class="landing-cta">
+  <div>
+    <p class="cta-title">Start reading better, today.</p>
+    <p class="cta-desc">Free forever. No account required. Just open a file.</p>
+  </div>
+  <a href="{{ url_for('viewer.viewer') }}" class="cta-btn">Open a File →</a>
+</section>
+
+{# ── Footer ───────────────────────────────────────────────────────────── #}
+<footer class="landing-footer">
+  <a href="{{ url_for('pages.landing') }}" class="footer-logo">Inkdown</a>
+  <div class="footer-links">
+    <a href="{{ url_for('pages.privacy') }}" class="footer-link">Privacy</a>
+    <a href="{{ url_for('pages.terms') }}" class="footer-link">Terms</a>
+    <a href="{{ github_repo_url }}" class="footer-link footer-link--bold" target="_blank" rel="noopener">GitHub →</a>
+  </div>
+</footer>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var repoUrl = {{ github_repo_url | tojson }};
+    var match = repoUrl.match(/github\.com\/(.+\/[^/?#]+)/);
+    if (!match) return;
+    fetch('https://api.github.com/repos/' + match[1], { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (data) {
+        var s = document.getElementById('lp-gh-stars');
+        var f = document.getElementById('lp-gh-forks');
+        if (s) s.textContent = '★ ' + data.stargazers_count.toLocaleString();
+        if (f) f.textContent = data.forks_count.toLocaleString();
+      })
+      .catch(function () {});
+  })();
+</script>
+{% endblock %}
